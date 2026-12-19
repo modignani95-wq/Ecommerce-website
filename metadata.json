@@ -1,0 +1,6 @@
+{
+  "name": "ROYL Supermarket PWA",
+  "description": "Hyperlocal 3-actor grocery e-commerce PWA (Customer, Owner Admin with full product CRUD, Deliverer) featuring live browser cross-tab sync, interactive Google Maps delivery pins, dummy UPI/COD testing, and copy-to-Figma SVG screen exports.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": []
+}

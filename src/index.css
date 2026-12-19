@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  /* ROYL Supermarket Official Color Palette */
+  --color-royl-blue: #0A4D92;
+  --color-royl-blue-dark: #07396D;
+  --color-royl-blue-soft: #EBF3FA;
+
+  --color-royl-teal: #0D7377;
+  --color-royl-teal-soft: #E6F4F4;
+
+  --color-royl-orange: #F57C00;
+  --color-royl-orange-dark: #D96B00;
+
+  --color-royl-amber: #F9B233;
+  --color-royl-amber-soft: #FEF5E3;
+
+  --color-royl-surface: #FFFFFF;
+  --color-royl-canvas: #F8F9FA;
+  --color-royl-navy: #1A2332;
+  --color-royl-muted: #64748B;
+  --color-royl-border: #E2E8F0;
+
+  --color-royl-success: #16A34A;
+  --color-royl-danger: #DC2626;
+
+  /* Official Typography */
+  --font-display: "Montserrat", "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-brand: "Montserrat", "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-telugu: "Mandali", "Ramabhadra", "Gautami", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-royl-navy);
+    background-color: var(--color-royl-canvas);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  button, a, select, input, textarea {
+    outline-color: #0A4D92;
+  }
+}
+
+.font-brand-display,
+.font-heading {
+  font-family: var(--font-brand);
+}
+
+.font-telugu {
+  font-family: var(--font-telugu);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Official ROYL Soft Surface Card & Elevation */
+.royl-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 2px 10px rgba(26, 35, 50, 0.06);
+}
+
+.royl-card-hover {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.royl-card-hover:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(26, 35, 50, 0.09);
+}
+
+.royl-hero-gradient {
+  background: linear-gradient(125deg, #0A4D92 0%, #0B5E86 55%, #0D7377 100%);
+}
+
+/* Smooth drawer & modal entrance */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-fade-in {
+  animation: fadeIn 180ms ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-slide-up,
+  .animate-fade-in,
+  .animate-slide-in-right,
+  .royl-card-hover {
+    animation: none;
+    transition: none;
+  }
+}
