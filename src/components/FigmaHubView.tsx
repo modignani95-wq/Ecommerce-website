@@ -216,14 +216,14 @@ export const FigmaHubView: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="royl-card rounded-2xl overflow-hidden">
             <img
-              src="/assets/aistudio/ROYL___Web_brand_kit_fdb7feaa.jpg"
+              src={`${import.meta.env.BASE_URL}assets/aistudio/ROYL___Web_brand_kit_fdb7feaa.jpg`}
               alt="ROYL Web Brand Kit"
               className="w-full h-auto object-cover"
             />
           </div>
           <div className="royl-card rounded-2xl overflow-hidden">
             <img
-              src="/assets/aistudio/Brand_identity_064eb42d.jpg"
+              src={`${import.meta.env.BASE_URL}assets/aistudio/Brand_identity_064eb42d.jpg`}
               alt="ROYL Supermarket Brand Identity and Website Design System"
               className="w-full h-auto object-cover"
             />
@@ -275,7 +275,7 @@ export const FigmaHubView: React.FC = () => {
               <MessageSquare className="w-4 h-4 text-[#0D7377]" />
               <h3 className="text-xs font-bold text-[#1A2332]">3. Push Alerts &amp; Scale</h3>
               <p className="text-[11px] text-[#64748B] leading-relaxed">
-                Add Web Push notifications, SMS fallback, Telugu UI toggle, and full grocery categories.
+                Add Web Push notifications, SMS fallback, and full grocery categories.
               </p>
             </div>
           </div>

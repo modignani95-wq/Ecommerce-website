@@ -19,7 +19,7 @@ export const ProductImage: React.FC<ProductImageProps> = ({
   if (!src || failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-[#F8F9FA] text-[#0A4D92]/60 ${aspectClassName} ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#F8F9FA] text-[#0A4D92]/70 ring-1 ring-inset ring-black/10 ${aspectClassName} ${className}`}
         role="img"
         aria-label={alt}
       >
@@ -36,9 +36,14 @@ export const ProductImage: React.FC<ProductImageProps> = ({
       <img
         src={src}
         alt={alt}
+        loading="lazy"
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
-        className="w-full h-full object-cover object-center transition-transform duration-200"
+        className="w-full h-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-black/10"
       />
     </div>
   );

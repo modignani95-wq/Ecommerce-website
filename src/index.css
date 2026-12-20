@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* ROYL Supermarket Official Color Palette */
+  /* ROYL Supermarket Official Brand & Semantic Palette */
   --color-royl-blue: #0A4D92;
   --color-royl-blue-dark: #07396D;
   --color-royl-blue-soft: #EBF3FA;
@@ -9,8 +9,9 @@
   --color-royl-teal: #0D7377;
   --color-royl-teal-soft: #E6F4F4;
 
-  --color-royl-orange: #F57C00;
-  --color-royl-orange-dark: #D96B00;
+  --color-royl-orange: #C2410C;
+  --color-royl-orange-dark: #9A3412;
+  --color-royl-orange-brand: #F57C00;
 
   --color-royl-amber: #F9B233;
   --color-royl-amber-soft: #FEF5E3;
@@ -18,17 +19,17 @@
   --color-royl-surface: #FFFFFF;
   --color-royl-canvas: #F8F9FA;
   --color-royl-navy: #1A2332;
+  --color-royl-slate: #475569;
   --color-royl-muted: #64748B;
   --color-royl-border: #E2E8F0;
 
-  --color-royl-success: #16A34A;
+  --color-royl-success: #15803D;
   --color-royl-danger: #DC2626;
 
   /* Official Typography */
   --font-display: "Montserrat", "Poppins", ui-sans-serif, system-ui, sans-serif;
   --font-brand: "Montserrat", "Poppins", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", "Roboto", ui-sans-serif, system-ui, sans-serif;
-  --font-telugu: "Mandali", "Ramabhadra", "Gautami", ui-sans-serif, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -39,14 +40,42 @@
     background-color: var(--color-royl-canvas);
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   button, a, select, input, textarea {
-    outline-color: #0A4D92;
+    outline-color: var(--color-royl-blue);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href],
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-royl-blue);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-royl-blue-soft);
+    color: var(--color-royl-blue);
+  }
+
+  a {
+    text-underline-offset: 3px;
   }
 }
 
@@ -55,28 +84,48 @@
   font-family: var(--font-brand);
 }
 
-.font-telugu {
-  font-family: var(--font-telugu);
-}
-
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Official ROYL Soft Surface Card & Elevation */
+/* Official ROYL Surface Card: crisp hairline ring + subtle layered elevation */
 .royl-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  box-shadow: 0 2px 10px rgba(26, 35, 50, 0.06);
+  background-color: var(--color-royl-surface);
+  border: 1px solid transparent;
+  box-shadow:
+    0 0 0 1px rgba(26, 35, 50, 0.06),
+    0 1px 2px rgba(26, 35, 50, 0.04),
+    0 4px 12px rgba(26, 35, 50, 0.03);
 }
 
 .royl-card-hover {
-  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    transform 180ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 180ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-.royl-card-hover:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 22px rgba(26, 35, 50, 0.09);
+@media (hover: hover) {
+  .royl-card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 0 1px rgba(10, 77, 146, 0.14),
+      0 6px 16px rgba(26, 35, 50, 0.07),
+      0 12px 28px rgba(26, 35, 50, 0.05);
+  }
+}
+
+/* Tactile 0.96 press response for interactive buttons */
+.royl-btn-press {
+  transition:
+    transform 150ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    color 150ms ease-out,
+    box-shadow 150ms ease-out;
+}
+
+.royl-btn-press:not(:disabled):active {
+  transform: scale(0.96);
 }
 
 .royl-hero-gradient {
@@ -87,11 +136,11 @@
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(10px) scale(0.985);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -114,15 +163,15 @@
 }
 
 .animate-fade-slide-up {
-  animation: fadeSlideUp 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: fadeSlideUp 220ms cubic-bezier(0.2, 0, 0, 1) both;
 }
 
 .animate-fade-in {
-  animation: fadeIn 180ms ease-out;
+  animation: fadeIn 180ms ease-out both;
 }
 
 .animate-slide-in-right {
-  animation: slideInRight 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: slideInRight 260ms cubic-bezier(0.2, 0, 0, 1) both;
 }
 
 .no-scrollbar {
@@ -139,11 +188,21 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .animate-fade-slide-up,
   .animate-fade-in,
   .animate-slide-in-right,
-  .royl-card-hover {
+  .royl-card-hover,
+  .royl-btn-press {
     animation: none;
     transition: none;
+  }
+
+  .royl-btn-press:not(:disabled):active,
+  .royl-card-hover:hover {
+    transform: none;
   }
 }

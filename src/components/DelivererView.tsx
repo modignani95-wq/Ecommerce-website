@@ -130,15 +130,15 @@ export const DelivererView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded
         <button
           type="button"
           onClick={() => setDelivererOnline(!delivererOnline)}
-          className={`inline-flex items-center gap-2 rounded-full px-3.5 h-9 text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 ${
+          className={`royl-btn-press inline-flex items-center gap-2 rounded-full px-3.5 h-9 text-xs font-semibold border whitespace-nowrap shrink-0 ${
             delivererOnline
-              ? 'bg-green-50 text-[#16A34A] border-green-200'
-              : 'bg-[#F8F9FA] text-[#64748B] border-[#E2E8F0]'
+              ? 'bg-green-50 text-[#15803D] border-green-200'
+              : 'bg-[#F8F9FA] text-[#475569] border-[#E2E8F0]'
           }`}
         >
           <span
             className={`w-2 h-2 rounded-full ${
-              delivererOnline ? 'bg-[#16A34A]' : 'bg-[#64748B]'
+              delivererOnline ? 'bg-[#15803D]' : 'bg-[#64748B]'
             }`}
           />
           {delivererOnline ? 'Online' : 'Offline'}
@@ -179,33 +179,38 @@ export const DelivererView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded
                       key={order.id}
                       className="royl-card royl-card-hover rounded-2xl p-4 flex flex-col gap-3.5"
                     >
-                      <div>
-                        <div className="flex items-center justify-between gap-2">
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#F1F5F9]">
                           <span className="text-base font-bold text-[#1A2332] tabular-nums font-heading">
                             #{order.id}
                           </span>
                           <OrderStatusBadge status={order.status} />
                         </div>
 
-                        <p className="mt-2 text-sm font-bold text-[#1A2332]">
-                          {order.customer_name} · {bagCount} {bagCount === 1 ? 'bag' : 'bags'}
-                        </p>
-                        <p className="text-xs text-[#64748B] mt-1 flex items-start gap-1.5 leading-relaxed">
+                        <div className="flex items-center justify-between gap-2 pt-0.5">
+                          <p className="text-sm font-bold text-[#1A2332]">
+                            {order.customer_name}
+                          </p>
+                          <span className="rounded-md bg-[#EBF3FA] text-[#0A4D92] px-2 py-0.5 text-[11px] font-bold tabular-nums shrink-0">
+                            {bagCount} {bagCount === 1 ? 'bag' : 'bags'}
+                          </span>
+                        </div>
+                        <p className="text-xs text-[#475569] flex items-start gap-1.5 leading-relaxed">
                           <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#0A4D92]" />
                           <span>
-                            {order.landmark} — {order.delivery_address}
+                            <strong className="text-[#1A2332]">{order.landmark}</strong> — {order.delivery_address}
                           </span>
                         </p>
-                        <p className="text-[11px] text-[#64748B] mt-1 tabular-nums">
+                        <p className="text-[11px] text-[#64748B] tabular-nums">
                           Updated {formatRelative(order.created_at)}
                         </p>
 
                         <div
-                          className={`mt-3 rounded-xl px-3.5 py-2.5 text-xs font-extrabold tabular-nums border text-center ${
+                          className={`mt-2 rounded-xl px-3.5 py-2.5 text-xs font-extrabold tabular-nums border text-center ${
                             cashPending
                               ? 'bg-orange-50 text-[#C2410C] border-orange-200'
                               : isCod
-                                ? 'bg-green-50 text-[#16A34A] border-green-200'
+                                ? 'bg-green-50 text-[#15803D] border-green-200'
                                 : 'bg-[#E6F4F4] text-[#0D7377] border-teal-200'
                           }`}
                         >
@@ -223,7 +228,7 @@ export const DelivererView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded
                           setCodMode('CASH');
                           setSelectedOrderId(order.id);
                         }}
-                        className="w-full h-11 rounded-xl bg-[#0A4D92] hover:bg-[#07396D] text-white text-sm font-semibold transition-colors"
+                        className="royl-btn-press w-full h-12 rounded-xl bg-[#0A4D92] hover:bg-[#07396D] text-white text-sm font-semibold"
                       >
                         Open Delivery &amp; Map
                       </button>
@@ -344,7 +349,7 @@ export const DelivererView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded
                   <button
                     type="button"
                     onClick={() => startDelivery(selectedOrder.id)}
-                    className="w-full h-12 rounded-xl bg-[#0A4D92] hover:bg-[#07396D] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
+                    className="royl-btn-press w-full h-12 rounded-xl bg-[#0A4D92] hover:bg-[#07396D] text-white text-sm font-semibold flex items-center justify-center gap-2"
                   >
                     <Truck className="w-4 h-4" />
                     Step 1: Start Delivery
@@ -402,7 +407,7 @@ export const DelivererView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded
                     <button
                       type="button"
                       onClick={() => collectCodCash(selectedOrder.id)}
-                      className="w-full h-11 rounded-xl bg-[#F57C00] hover:bg-[#D96B00] text-white text-sm font-bold transition-colors shadow-xs"
+                      className="royl-btn-press w-full h-12 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-sm font-bold shadow-xs"
                     >
                       {codMode === 'QR'
                         ? 'QR Payment Received → OK'
@@ -418,7 +423,7 @@ export const DelivererView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded
                 )}
 
                 {selectedOrder.status === 'OUT_FOR_DELIVERY' && isCod && cashDone && (
-                  <div className="rounded-xl bg-green-50 border border-green-200 px-4 py-3 text-xs font-semibold text-[#16A34A] flex items-center gap-2">
+                  <div className="rounded-xl bg-green-50 border border-green-200 px-4 py-3 text-xs font-semibold text-[#15803D] flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
                     Cash {formatINR(selectedOrder.total_amount)} verified &amp; synced.
                   </div>
@@ -432,7 +437,7 @@ export const DelivererView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded
                       markDelivered(selectedOrder.id);
                       setSelectedOrderId(null);
                     }}
-                    className="w-full h-12 rounded-xl bg-[#16A34A] hover:bg-[#15803D] disabled:bg-slate-200 disabled:text-[#64748B] disabled:cursor-not-allowed text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors"
+                    className="royl-btn-press w-full h-12 rounded-xl bg-[#15803D] hover:bg-[#166534] disabled:bg-slate-200 disabled:text-[#475569] disabled:cursor-not-allowed text-white text-sm font-bold flex items-center justify-center gap-2"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     Mark Order Delivered

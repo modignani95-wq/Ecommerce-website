@@ -35,22 +35,22 @@ export const AuthModal: React.FC = () => {
         role="dialog"
         aria-modal="true"
         aria-label="Sign in to ROYL Supermarket"
-        className="relative w-full sm:max-w-[400px] rounded-t-3xl sm:rounded-2xl bg-white border border-[#E2E8F0] shadow-2xl overflow-hidden animate-fade-slide-up pb-safe"
+        className="relative w-full sm:max-w-[400px] rounded-t-3xl sm:rounded-2xl bg-white border border-[#E2E8F0] shadow-2xl overflow-hidden animate-fade-slide-up pb-safe max-h-[90vh] overflow-y-auto overscroll-contain"
       >
         <div className="px-6 pt-6 pb-4 flex items-start justify-between gap-2">
           <div>
             <BrandMark variant="header-lockup" />
-            <h2 className="mt-4 text-lg font-bold text-[#1A2332] tracking-tight">
+            <h2 className="mt-4 text-lg font-bold text-[#1A2332] tracking-[-0.02em]">
               Sign in to your account
             </h2>
-            <p className="text-xs text-[#64748B] mt-1">
+            <p className="text-xs text-[#475569] mt-1">
               Enter your registered mobile number or email to continue.
             </p>
           </div>
           <button
             type="button"
             onClick={() => setAuthModalOpen(false)}
-            className="w-9 h-9 rounded-full bg-[#F8F9FA] border border-[#E2E8F0] text-[#64748B] hover:text-[#1A2332] inline-flex items-center justify-center shrink-0 transition-colors"
+            className="royl-btn-press w-9 h-9 rounded-full bg-[#F8F9FA] border border-[#E2E8F0] text-[#475569] hover:text-[#1A2332] inline-flex items-center justify-center shrink-0"
             aria-label="Close sign in"
           >
             <X className="w-4 h-4" />
@@ -72,7 +72,7 @@ export const AuthModal: React.FC = () => {
                 setError(null);
               }}
               placeholder="name@example.com or 10-digit mobile"
-              className="w-full h-11 rounded-xl bg-[#F8F9FA] border border-[#E2E8F0] px-4 text-sm text-[#1A2332] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#0A4D92] focus:outline-none transition-colors"
+              className="w-full h-11 rounded-xl bg-[#F8F9FA] border border-[#E2E8F0] px-4 text-base sm:text-sm text-[#1A2332] placeholder:text-[#64748B] focus:bg-white focus:border-[#0A4D92] focus:outline-none transition-colors"
             />
           </div>
 
@@ -91,12 +91,12 @@ export const AuthModal: React.FC = () => {
                   setError(null);
                 }}
                 placeholder="Enter your password"
-                className="w-full h-11 rounded-xl bg-[#F8F9FA] border border-[#E2E8F0] pl-4 pr-11 text-sm text-[#1A2332] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#0A4D92] focus:outline-none transition-colors"
+                className="w-full h-11 rounded-xl bg-[#F8F9FA] border border-[#E2E8F0] pl-4 pr-11 text-base sm:text-sm text-[#1A2332] placeholder:text-[#64748B] focus:bg-white focus:border-[#0A4D92] focus:outline-none transition-colors"
               />
               <button
                 type="button"
                 onClick={() => setShowPw((s) => !s)}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-[#64748B] hover:text-[#1A2332]"
+                className="royl-btn-press absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full inline-flex items-center justify-center text-[#475569] hover:text-[#1A2332]"
                 aria-label={showPw ? 'Hide password' : 'Show password'}
               >
                 {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -113,7 +113,7 @@ export const AuthModal: React.FC = () => {
 
           <button
             type="submit"
-            className="w-full h-11 rounded-full bg-[#0A4D92] hover:bg-[#07396D] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors shadow-sm"
+            className="royl-btn-press w-full h-11 rounded-full bg-[#0A4D92] hover:bg-[#07396D] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 shadow-sm"
           >
             <Lock className="w-4 h-4" />
             Sign In

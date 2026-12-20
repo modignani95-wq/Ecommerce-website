@@ -13,6 +13,7 @@ import {
   RotateCcw,
   Search,
   Trash2,
+  Truck,
   X,
 } from 'lucide-react';
 import {IMAGE_PRESETS} from '../data/seed';
@@ -267,7 +268,7 @@ export const OwnerView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded}) =
                   {item.badge ? (
                     <span
                       className={`inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold tabular-nums ${
-                        active ? 'bg-[#0A4D92] text-white' : 'bg-[#F57C00] text-white'
+                        active ? 'bg-[#0A4D92] text-white' : 'bg-[#C2410C] text-white'
                       }`}
                     >
                       {item.badge}
@@ -295,33 +296,53 @@ export const OwnerView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded}) =
       <div className="min-w-0 flex-1 space-y-5">
         {/* Top 4-Column KPI Strip */}
         <section className="grid grid-cols-2 xl:grid-cols-4 gap-3.5" aria-label="Operations summary">
-          <div className="royl-card rounded-2xl p-4 sm:p-5">
-            <p className="text-xs font-medium text-[#64748B]">New Orders</p>
-            <p className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#0A4D92] tabular-nums font-heading">
+          <div className="royl-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold text-[#475569]">New Orders</p>
+              <span className="w-8 h-8 rounded-xl bg-[#EBF3FA] text-[#0A4D92] inline-flex items-center justify-center shrink-0">
+                <ClipboardList className="w-4 h-4" />
+              </span>
+            </div>
+            <p className="mt-2 text-2xl sm:text-3xl font-bold text-[#0A4D92] tabular-nums font-heading">
               {kpis.newCount}
             </p>
-            <p className="text-[11px] text-[#64748B] mt-0.5">Awaiting confirmation</p>
+            <p className="text-[11px] text-[#64748B] mt-1">Awaiting confirmation</p>
           </div>
-          <div className="royl-card rounded-2xl p-4 sm:p-5">
-            <p className="text-xs font-medium text-[#64748B]">Packing Now</p>
-            <p className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#F57C00] tabular-nums font-heading">
+          <div className="royl-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold text-[#475569]">Packing Now</p>
+              <span className="w-8 h-8 rounded-xl bg-[#FEF5E3] text-[#C2410C] inline-flex items-center justify-center shrink-0">
+                <Package className="w-4 h-4" />
+              </span>
+            </div>
+            <p className="mt-2 text-2xl sm:text-3xl font-bold text-[#C2410C] tabular-nums font-heading">
               {kpis.packingCount}
             </p>
-            <p className="text-[11px] text-[#64748B] mt-0.5">Confirmed &amp; bagging</p>
+            <p className="text-[11px] text-[#64748B] mt-1">Confirmed &amp; bagging</p>
           </div>
-          <div className="royl-card rounded-2xl p-4 sm:p-5">
-            <p className="text-xs font-medium text-[#64748B]">Out for Delivery</p>
-            <p className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#0D7377] tabular-nums font-heading">
+          <div className="royl-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold text-[#475569]">Out for Delivery</p>
+              <span className="w-8 h-8 rounded-xl bg-[#E6F4F4] text-[#0D7377] inline-flex items-center justify-center shrink-0">
+                <Truck className="w-4 h-4" />
+              </span>
+            </div>
+            <p className="mt-2 text-2xl sm:text-3xl font-bold text-[#0D7377] tabular-nums font-heading">
               {kpis.outCount}
             </p>
-            <p className="text-[11px] text-[#64748B] mt-0.5">Active partner trips</p>
+            <p className="text-[11px] text-[#64748B] mt-1">Active partner trips</p>
           </div>
-          <div className="royl-card rounded-2xl p-4 sm:p-5">
-            <p className="text-xs font-medium text-[#64748B]">Cash Collected Today</p>
-            <p className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#16A34A] tabular-nums font-heading">
+          <div className="royl-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold text-[#475569]">Cash Collected Today</p>
+              <span className="w-8 h-8 rounded-xl bg-green-50 text-[#15803D] inline-flex items-center justify-center shrink-0">
+                <IndianRupee className="w-4 h-4" />
+              </span>
+            </div>
+            <p className="mt-2 text-2xl sm:text-3xl font-bold text-[#15803D] tabular-nums font-heading">
               {formatINR(kpis.cashCollected)}
             </p>
-            <p className="text-[11px] text-[#64748B] mt-0.5 tabular-nums">
+            <p className="text-[11px] text-[#64748B] mt-1 tabular-nums">
               UPI Paid: {formatINR(kpis.upiPaid)}
             </p>
           </div>
@@ -493,7 +514,7 @@ export const OwnerView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded}) =
                               <button
                                 type="button"
                                 onClick={() => confirmOrder(order.id)}
-                                className="flex-1 min-w-[160px] h-11 rounded-xl bg-[#0A4D92] hover:bg-[#07396D] text-white text-sm font-semibold transition-colors"
+                                className="royl-btn-press flex-1 min-w-[160px] h-11 rounded-xl bg-[#0A4D92] hover:bg-[#07396D] text-white text-sm font-semibold"
                               >
                                 Confirm Order
                               </button>
@@ -503,7 +524,7 @@ export const OwnerView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded}) =
                                   setCancelTarget(order);
                                   setCancelReason('Outside Nellore delivery radius');
                                 }}
-                                className="h-11 px-4 rounded-xl bg-red-50 border border-red-200 text-[#DC2626] hover:bg-red-100 text-sm font-semibold transition-colors"
+                                className="royl-btn-press h-11 px-4 rounded-xl bg-red-50 border border-red-200 text-[#DC2626] hover:bg-red-100 text-sm font-semibold"
                               >
                                 Reject / Cancel
                               </button>
@@ -515,7 +536,7 @@ export const OwnerView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded}) =
                               <button
                                 type="button"
                                 onClick={() => markPacked(order.id)}
-                                className="flex-1 min-w-[160px] h-11 rounded-xl bg-[#F57C00] hover:bg-[#D96B00] text-white text-sm font-semibold transition-colors"
+                                className="royl-btn-press flex-1 min-w-[160px] h-11 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-sm font-semibold"
                               >
                                 Mark Packing Done → Dispatch
                               </button>
@@ -525,7 +546,7 @@ export const OwnerView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded}) =
                                   setCancelTarget(order);
                                   setCancelReason('Out of stock during packing');
                                 }}
-                                className="h-11 px-4 rounded-xl bg-red-50 border border-red-200 text-[#DC2626] hover:bg-red-100 text-sm font-semibold transition-colors"
+                                className="royl-btn-press h-11 px-4 rounded-xl bg-red-50 border border-red-200 text-[#DC2626] hover:bg-red-100 text-sm font-semibold"
                               >
                                 Cancel
                               </button>
@@ -533,7 +554,7 @@ export const OwnerView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded}) =
                           )}
 
                           {order.status === 'PACKED' && (
-                            <p className="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5">
+                            <p className="text-xs font-semibold text-[#92400E] bg-[#FEF5E3] border border-amber-200 rounded-xl px-4 py-2.5">
                               Sent to Delivery Partner queue — awaiting pickup confirmation.
                             </p>
                           )}
@@ -545,7 +566,7 @@ export const OwnerView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded}) =
                           )}
 
                           {order.status === 'DELIVERED' && (
-                            <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#16A34A]">
+                            <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#15803D]">
                               <CheckCircle2 className="w-4 h-4" />
                               Order completed
                               {order.cash_collected_at
@@ -577,19 +598,20 @@ export const OwnerView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded}) =
               </div>
               <div className="flex items-center gap-2">
                 <div className="relative">
-                  <Search className="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
+                    aria-label="Filter SKUs"
                     value={productQuery}
                     onChange={(e) => setProductQuery(e.target.value)}
                     placeholder="Filter SKUs..."
-                    className="h-9 pl-9 pr-3 rounded-full bg-[#F8F9FA] border border-[#E2E8F0] text-xs text-[#1A2332] focus:bg-white focus:border-[#0A4D92] focus:ring-2 focus:ring-[#0A4D92]/15 focus:outline-none w-44"
+                    className="h-9 pl-9 pr-3 rounded-full bg-[#F8F9FA] border border-[#E2E8F0] text-base sm:text-xs text-[#1A2332] placeholder:text-[#64748B] focus:bg-white focus:border-[#0A4D92] focus:outline-none w-44 transition-colors"
                   />
                 </div>
                 <button
                   type="button"
                   onClick={openAddProduct}
-                  className="inline-flex items-center gap-1.5 h-9 rounded-full bg-[#0A4D92] hover:bg-[#07396D] text-white px-4 text-xs font-semibold transition-colors whitespace-nowrap"
+                  className="royl-btn-press inline-flex items-center gap-1.5 h-9 rounded-full bg-[#0A4D92] hover:bg-[#07396D] text-white px-4 text-xs font-semibold whitespace-nowrap"
                 >
                   <Plus className="w-4 h-4" />
                   Add Product
@@ -631,11 +653,6 @@ export const OwnerView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded}) =
                               <p className="font-semibold text-[#1A2332] truncate max-w-[220px]">
                                 {p.name}
                               </p>
-                              {p.telugu_name && (
-                                <p className="text-[11px] text-[#64748B] font-telugu truncate max-w-[220px]">
-                                  {p.telugu_name}
-                                </p>
-                              )}
                             </div>
                           </div>
                         </td>
@@ -653,7 +670,7 @@ export const OwnerView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded}) =
                             p.stock_qty === 0
                               ? 'text-[#DC2626]'
                               : p.stock_qty <= 5
-                                ? 'text-[#F57C00]'
+                                ? 'text-[#C2410C]'
                                 : 'text-[#1A2332]'
                           }`}
                         >
@@ -712,23 +729,38 @@ export const OwnerView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded}) =
         {section === 'LEDGER' && (
           <section className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="royl-card rounded-2xl p-5">
-                <p className="text-xs font-medium text-[#64748B]">Test UPI Paid</p>
-                <p className="text-2xl font-bold text-[#0D7377] tabular-nums mt-1 font-heading">
-                  {formatINR(kpis.upiPaid)}
-                </p>
+              <div className="royl-card rounded-2xl p-5 flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-xs font-semibold text-[#475569]">Test UPI Paid</p>
+                  <p className="text-2xl font-bold text-[#0D7377] tabular-nums mt-1 font-heading">
+                    {formatINR(kpis.upiPaid)}
+                  </p>
+                </div>
+                <span className="w-10 h-10 rounded-xl bg-[#E6F4F4] text-[#0D7377] inline-flex items-center justify-center shrink-0">
+                  <CheckCircle2 className="w-5 h-5" />
+                </span>
               </div>
-              <div className="royl-card rounded-2xl p-5">
-                <p className="text-xs font-medium text-[#64748B]">COD Cash Collected</p>
-                <p className="text-2xl font-bold text-[#16A34A] tabular-nums mt-1 font-heading">
-                  {formatINR(kpis.cashCollected)}
-                </p>
+              <div className="royl-card rounded-2xl p-5 flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-xs font-semibold text-[#475569]">COD Cash Collected</p>
+                  <p className="text-2xl font-bold text-[#15803D] tabular-nums mt-1 font-heading">
+                    {formatINR(kpis.cashCollected)}
+                  </p>
+                </div>
+                <span className="w-10 h-10 rounded-xl bg-green-50 text-[#15803D] inline-flex items-center justify-center shrink-0">
+                  <IndianRupee className="w-5 h-5" />
+                </span>
               </div>
-              <div className="royl-card rounded-2xl p-5">
-                <p className="text-xs font-medium text-[#64748B]">Pending Reconciliation</p>
-                <p className="text-2xl font-bold text-[#F57C00] tabular-nums mt-1 font-heading">
-                  {formatINR(kpis.pendingCash)}
-                </p>
+              <div className="royl-card rounded-2xl p-5 flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-xs font-semibold text-[#475569]">Pending Reconciliation</p>
+                  <p className="text-2xl font-bold text-[#C2410C] tabular-nums mt-1 font-heading">
+                    {formatINR(kpis.pendingCash)}
+                  </p>
+                </div>
+                <span className="w-10 h-10 rounded-xl bg-[#FEF5E3] text-[#C2410C] inline-flex items-center justify-center shrink-0">
+                  <ClipboardList className="w-5 h-5" />
+                </span>
               </div>
             </div>
 
@@ -817,7 +849,7 @@ export const OwnerView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded}) =
                         <p
                           className={`text-sm font-bold ${
                             isCash
-                              ? 'text-[#16A34A]'
+                              ? 'text-[#15803D]'
                               : n.type === 'DANGER'
                                 ? 'text-[#DC2626]'
                                 : 'text-[#1A2332]'
@@ -864,7 +896,7 @@ export const OwnerView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded}) =
               </button>
             </div>
 
-            <div className="p-6 space-y-3.5 overflow-y-auto">
+            <div className="p-6 space-y-3.5 overflow-y-auto overscroll-contain">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-semibold text-[#1A2332] mb-1">
@@ -875,19 +907,7 @@ export const OwnerView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded}) =
                     value={productForm.name}
                     onChange={(e) => setProductForm({...productForm, name: e.target.value})}
                     placeholder="e.g., BPT Sona Masoori Old Rice"
-                    className="w-full h-11 rounded-xl bg-[#F8F9FA] border border-[#E2E8F0] px-4 text-sm text-[#1A2332] focus:bg-white focus:border-[#0A4D92] focus:ring-2 focus:ring-[#0A4D92]/15 focus:outline-none"
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-[#1A2332] mb-1">
-                    Telugu Name (optional)
-                  </label>
-                  <input
-                    type="text"
-                    value={productForm.telugu_name || ''}
-                    onChange={(e) => setProductForm({...productForm, telugu_name: e.target.value})}
-                    placeholder="e.g., పాత సోనా మసూరి బియ్యం"
-                    className="w-full h-11 rounded-xl bg-[#F8F9FA] border border-[#E2E8F0] px-4 text-sm text-[#1A2332] font-telugu focus:bg-white focus:border-[#0A4D92] focus:ring-2 focus:ring-[#0A4D92]/15 focus:outline-none"
+                    className="w-full h-11 rounded-xl bg-[#F8F9FA] border border-[#E2E8F0] px-4 text-base sm:text-sm text-[#1A2332] placeholder:text-[#64748B] focus:bg-white focus:border-[#0A4D92] focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
@@ -897,7 +917,7 @@ export const OwnerView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded}) =
                     onChange={(e) =>
                       setProductForm({...productForm, category: e.target.value as RiceCategory})
                     }
-                    className="w-full h-11 rounded-xl bg-[#F8F9FA] border border-[#E2E8F0] px-3.5 text-sm text-[#1A2332] focus:bg-white focus:border-[#0A4D92] focus:ring-2 focus:ring-[#0A4D92]/15 focus:outline-none"
+                    className="w-full h-11 rounded-xl bg-[#F8F9FA] border border-[#E2E8F0] px-3.5 text-base sm:text-sm text-[#1A2332] focus:bg-white focus:border-[#0A4D92] focus:outline-none transition-colors"
                   >
                     {CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -915,7 +935,7 @@ export const OwnerView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded}) =
                     value={productForm.weight_label}
                     onChange={(e) => setProductForm({...productForm, weight_label: e.target.value})}
                     placeholder="25 kg Bag"
-                    className="w-full h-11 rounded-xl bg-[#F8F9FA] border border-[#E2E8F0] px-4 text-sm text-[#1A2332] focus:bg-white focus:border-[#0A4D92] focus:ring-2 focus:ring-[#0A4D92]/15 focus:outline-none"
+                    className="w-full h-11 rounded-xl bg-[#F8F9FA] border border-[#E2E8F0] px-4 text-base sm:text-sm text-[#1A2332] placeholder:text-[#64748B] focus:bg-white focus:border-[#0A4D92] focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
@@ -929,7 +949,7 @@ export const OwnerView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded}) =
                     onChange={(e) =>
                       setProductForm({...productForm, weight_kg: Number(e.target.value)})
                     }
-                    className="w-full h-11 rounded-xl bg-[#F8F9FA] border border-[#E2E8F0] px-4 text-sm text-[#1A2332] tabular-nums focus:bg-white focus:border-[#0A4D92] focus:ring-2 focus:ring-[#0A4D92]/15 focus:outline-none"
+                    className="w-full h-11 rounded-xl bg-[#F8F9FA] border border-[#E2E8F0] px-4 text-base sm:text-sm text-[#1A2332] tabular-nums focus:bg-white focus:border-[#0A4D92] focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
@@ -941,7 +961,7 @@ export const OwnerView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded}) =
                     min={1}
                     value={productForm.price}
                     onChange={(e) => setProductForm({...productForm, price: Number(e.target.value)})}
-                    className="w-full h-11 rounded-xl bg-[#F8F9FA] border border-[#E2E8F0] px-4 text-sm text-[#1A2332] tabular-nums focus:bg-white focus:border-[#0A4D92] focus:ring-2 focus:ring-[#0A4D92]/15 focus:outline-none"
+                    className="w-full h-11 rounded-xl bg-[#F8F9FA] border border-[#E2E8F0] px-4 text-base sm:text-sm text-[#1A2332] tabular-nums focus:bg-white focus:border-[#0A4D92] focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
@@ -955,7 +975,7 @@ export const OwnerView: React.FC<{quotaExceeded: boolean}> = ({quotaExceeded}) =
                     onChange={(e) =>
                       setProductForm({...productForm, stock_qty: Number(e.target.value)})
                     }
-                    className="w-full h-11 rounded-xl bg-[#F8F9FA] border border-[#E2E8F0] px-4 text-sm text-[#1A2332] tabular-nums focus:bg-white focus:border-[#0A4D92] focus:ring-2 focus:ring-[#0A4D92]/15 focus:outline-none"
+                    className="w-full h-11 rounded-xl bg-[#F8F9FA] border border-[#E2E8F0] px-4 text-base sm:text-sm text-[#1A2332] tabular-nums focus:bg-white focus:border-[#0A4D92] focus:outline-none transition-colors"
                   />
                 </div>
                 <div className="flex items-end pb-2">

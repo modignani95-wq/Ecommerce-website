@@ -14,12 +14,10 @@ const HEAD = 'Montserrat, Poppins, sans-serif';
 
 const BRAND_WING_ICON = `
   <g id="ROYL-Winged-Cart">
-    <path d="M15 47H23M17 51H24M36 47H45" stroke="#93C5FD" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
-    <path d="M9 10H18.5C20.5 10 22 11.2 22.8 13.2L30.5 34.5C31.2 36.2 32.8 37.2 34.7 37.2H58.5C61 37.2 63.2 35.6 64 33.2L68.8 18.8C69.6 16.4 67.8 14 65.2 14H28" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <path d="M27.5 29L25.5 38.5C25 41 26.9 43.2 29.4 43.2H56" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <path d="M5 17C16 14 29 15.5 38.5 21C41 22.5 43.5 24.5 45.2 27C37 26.8 30 25 23.5 23C29.5 26.5 36.5 29.2 43.5 31.2C32 32.8 20.5 30 12.5 24C9 21.5 6.8 19.2 5 17Z" fill="#F9B233"/>
-    <circle cx="30" cy="49.5" r="4.8" fill="#FFFFFF"/>
-    <circle cx="51" cy="49.5" r="4.8" fill="#FFFFFF"/>
+    <path d="M12 6H20C22.4 6 24.4 7.5 25.2 9.8L26.2 12H67C69.4 12 71.1 14 70.6 16.4L67.6 31C67.1 33.2 65.1 34.8 62.8 34.8H32.5L31.4 39.2C31.1 40.3 32 41.3 33.1 41.3H62C63.8 41.3 65.2 42.7 65.2 44.5C65.2 46.3 63.8 47.7 62 47.7H32C27.8 47.7 24.7 43.8 25.6 39.7L27 33.5L19.4 12.2H12C10.2 12.2 8.8 10.8 8.8 9C8.8 7.2 10.2 6 12 6Z" fill="#0066B2"/>
+    <path d="M3 13.5C13 18.5 26 17.5 36.5 20.5C43 22.4 47.8 27.2 50 32.8C43.5 32.2 35.8 31.2 28.5 29.8C22 28.5 18 27.2 16 25.5C18.5 26 22 26.2 26 25.8C17.5 24.8 8.5 21.5 3 13.5Z" fill="#F59E0B" stroke="#0066B2" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="43" cy="54" r="5.2" fill="#0066B2"/>
+    <circle cx="60" cy="54" r="5.2" fill="#0066B2"/>
   </g>
 `;
 
@@ -33,7 +31,7 @@ function svgWrap(id: string, w: number, h: number, body: string): string {
 export const FIGMA_DESIGN_TOKENS = {
   brand: 'ROYL Supermarket',
   tagline: 'The fresher experience',
-  teluguName: 'రాయల్ సూపర్ మార్కెట్',
+  branch: 'Balaji Nagar, Nellore',
   color: {
     'primary/royal-blue': {$value: '#0A4D92', $type: 'color'},
     'primary/royal-blue-hover': {$value: '#07396D', $type: 'color'},
@@ -80,12 +78,7 @@ export const FIGMA_SCREENS: FigmaScreenSpec[] = [
       <g id="White-Primary-Header">
         <rect x="40" y="38" width="1360" height="68" fill="#FFFFFF" stroke="#E2E8F0"/>
         <g transform="translate(58,50) scale(0.68)">
-          <path d="M15 47H23M17 51H24M36 47H45" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
-          <path d="M9 10H18.5C20.5 10 22 11.2 22.8 13.2L30.5 34.5C31.2 36.2 32.8 37.2 34.7 37.2H58.5C61 37.2 63.2 35.6 64 33.2L68.8 18.8C69.6 16.4 67.8 14 65.2 14H28" stroke="#0A4D92" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <path d="M27.5 29L25.5 38.5C25 41 26.9 43.2 29.4 43.2H56" stroke="#0A4D92" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <path d="M5 17C16 14 29 15.5 38.5 21C41 22.5 43.5 24.5 45.2 27C37 26.8 30 25 23.5 23C29.5 26.5 36.5 29.2 43.5 31.2C32 32.8 20.5 30 12.5 24C9 21.5 6.8 19.2 5 17Z" fill="#F9B233"/>
-          <circle cx="30" cy="49.5" r="4.8" fill="#0A4D92"/>
-          <circle cx="51" cy="49.5" r="4.8" fill="#0A4D92"/>
+          ${BRAND_WING_ICON}
         </g>
         <text x="116" y="71" fill="#0A4D92" font-family="${HEAD}" font-size="21" font-weight="800" letter-spacing="0.8">ROYL</text>
         <text x="116" y="87" fill="#F57C00" font-family="${FONT}" font-size="11" font-weight="600">Supermarket</text>
@@ -120,18 +113,19 @@ export const FIGMA_SCREENS: FigmaScreenSpec[] = [
     group: 'Shared',
     width: 390,
     height: 844,
-    description: 'Branded Royal Blue splash launch surface with winged-cart emblem, Telugu subtitle, and bottom install sheet.',
+    description: 'Branded Royal Blue splash launch surface with winged-cart emblem, branch subtitle, and bottom install sheet.',
     svg: svgWrap(
       'G2-Splash-Install-PWA',
       390,
       844,
       `
       <rect width="390" height="844" fill="#0A4D92"/>
-      <g id="Brand-Center" transform="translate(132,230) scale(2.4)">${BRAND_WING_ICON}</g>
+      <rect x="122" y="218" width="146" height="122" rx="28" fill="#FFFFFF"/>
+      <g id="Brand-Center" transform="translate(135,232) scale(1.7)">${BRAND_WING_ICON}</g>
       <text x="195" y="388" fill="#FFFFFF" font-family="${HEAD}" font-size="38" font-weight="800" text-anchor="middle">ROYL</text>
       <text x="195" y="422" fill="#F9B233" font-family="${HEAD}" font-size="22" font-weight="700" text-anchor="middle">Supermarket</text>
       <text x="195" y="454" fill="#E2E8F0" font-family="${FONT}" font-size="15" text-anchor="middle">The fresher experience</text>
-      <text x="195" y="492" fill="#FFFFFF" font-family="Mandali, sans-serif" font-size="18" text-anchor="middle">రాయల్ సూపర్ మార్కెట్</text>
+      <text x="195" y="492" fill="#FFFFFF" font-family="${FONT}" font-size="15" font-weight="600" text-anchor="middle">Balaji Nagar, Nellore</text>
       <g id="Install-Bottom-Sheet">
         <rect x="0" y="610" width="390" height="234" rx="28" fill="#FFFFFF"/>
         <rect x="165" y="624" width="60" height="5" rx="3" fill="#CBD5E1"/>

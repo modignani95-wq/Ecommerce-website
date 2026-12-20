@@ -39,7 +39,7 @@ export const DummyUpiModal: React.FC<DummyUpiModalProps> = ({
   const makeTxn = () => `DUMMY_TXN_${Date.now().toString().slice(-6)}`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:p-4">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div
         className="absolute inset-0 bg-[#1A2332]/50 backdrop-blur-[2px] animate-fade-in"
         onClick={onClose}
@@ -49,7 +49,7 @@ export const DummyUpiModal: React.FC<DummyUpiModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label="ROYL Test Payment Gateway"
-        className="relative w-full sm:max-w-[430px] rounded-t-3xl sm:rounded-3xl bg-white border border-[#E2E8F0] shadow-2xl overflow-hidden animate-fade-slide-up pb-safe"
+        className="relative w-full sm:max-w-[430px] rounded-t-3xl sm:rounded-3xl bg-white border border-[#E2E8F0] shadow-2xl overflow-hidden animate-fade-slide-up pb-safe max-h-[90vh] overflow-y-auto overscroll-contain"
       >
         <div className="flex justify-center pt-2.5 sm:hidden" aria-hidden="true">
           <span className="w-10 h-1 rounded-full bg-[#CBD5E1]" />
@@ -59,7 +59,7 @@ export const DummyUpiModal: React.FC<DummyUpiModalProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <h3 className="text-base font-bold text-[#1A2332]">ROYL Test Payment</h3>
-              <span className="text-[10px] font-bold uppercase tracking-wide bg-[#FEF5E3] text-amber-800 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-bold uppercase tracking-[0.05em] bg-[#FEF5E3] text-[#92400E] px-2 py-0.5 rounded-full">
                 Test Mode
               </span>
             </div>
@@ -70,7 +70,7 @@ export const DummyUpiModal: React.FC<DummyUpiModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-[#F8F9FA] border border-[#E2E8F0] text-[#64748B] hover:text-[#1A2332] inline-flex items-center justify-center"
+            className="royl-btn-press w-9 h-9 rounded-full bg-[#F8F9FA] border border-[#E2E8F0] text-[#475569] hover:text-[#1A2332] inline-flex items-center justify-center"
             aria-label="Close payment modal"
           >
             <X className="w-4 h-4" />
@@ -78,8 +78,8 @@ export const DummyUpiModal: React.FC<DummyUpiModalProps> = ({
         </div>
 
         <div className="p-6 flex flex-col items-center">
-          <div className="p-3.5 rounded-2xl bg-[#F8F9FA] border border-[#E2E8F0]">
-            <svg viewBox={`0 0 ${QR_SIZE} ${QR_SIZE}`} className="w-40 h-40 rounded-xl bg-white p-1" aria-label="Simulated UPI QR code">
+          <div className="p-3 rounded-2xl bg-[#F8F9FA] border border-[#E2E8F0]">
+            <svg viewBox={`0 0 ${QR_SIZE} ${QR_SIZE}`} className="w-40 h-40 rounded-lg bg-white p-1" aria-label="Simulated UPI QR code">
               <rect width={QR_SIZE} height={QR_SIZE} fill="#FFFFFF" />
               {Array.from({length: QR_SIZE}).map((_, r) =>
                 Array.from({length: QR_SIZE}).map((__, c) => {
@@ -103,10 +103,10 @@ export const DummyUpiModal: React.FC<DummyUpiModalProps> = ({
             </svg>
           </div>
 
-          <p className="mt-3 text-xs font-medium text-[#64748B]">
+          <p className="mt-3 text-xs font-medium text-[#475569]">
             Merchant: <strong className="text-[#1A2332]">{STORE_NAME}</strong> · PhonePe / GPay / Paytm
           </p>
-          <p className="mt-1 text-3xl font-bold text-[#1A2332] tabular-nums tracking-tight">
+          <p className="mt-1 text-3xl font-bold text-[#1A2332] tabular-nums tracking-[-0.02em]">
             {formatINR(amount)}
           </p>
 
@@ -114,7 +114,7 @@ export const DummyUpiModal: React.FC<DummyUpiModalProps> = ({
             <button
               type="button"
               onClick={() => onSimulateSuccess(makeTxn())}
-              className="w-full h-11 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors shadow-xs"
+              className="royl-btn-press w-full h-11 rounded-full bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-xs"
             >
               <CheckCircle2 className="w-4 h-4" />
               Simulate Payment Success (PAID)
@@ -123,7 +123,7 @@ export const DummyUpiModal: React.FC<DummyUpiModalProps> = ({
             <button
               type="button"
               onClick={() => onSimulatePending(makeTxn())}
-              className="w-full h-11 rounded-full bg-[#F9B233] hover:bg-[#E5A022] text-[#1A2332] text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
+              className="royl-btn-press w-full h-11 rounded-full bg-[#F9B233] hover:bg-[#E5A022] text-[#1A2332] text-sm font-semibold flex items-center justify-center gap-2"
             >
               <Clock className="w-4 h-4" />
               Simulate Payment Pending
@@ -132,7 +132,7 @@ export const DummyUpiModal: React.FC<DummyUpiModalProps> = ({
             <button
               type="button"
               onClick={onSimulateFailure}
-              className="w-full h-11 rounded-full bg-[#DC2626] hover:bg-[#B91C1C] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
+              className="royl-btn-press w-full h-11 rounded-full bg-[#DC2626] hover:bg-[#B91C1C] text-white text-sm font-semibold flex items-center justify-center gap-2"
             >
               <AlertCircle className="w-4 h-4" />
               Simulate Payment Failed

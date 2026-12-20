@@ -1,3 +1,9 @@
+import riceBrownImg from '../assets/images/rice_brown_health_5kg_1797662522138.jpg';
+import riceBoiledImg from '../assets/images/rice_daily_boiled_25kg_1797662519244.jpg';
+import riceKurnoolImg from '../assets/images/rice_kurnool_sona_25kg_1797662522538.jpg';
+import riceBasmatiImg from '../assets/images/rice_premium_basmati_5kg_1797662520666.jpg';
+import riceSonaRawImg from '../assets/images/rice_sona_masoori_raw_25kg_1797662520352.jpg';
+import riceSonaSteamImg from '../assets/images/rice_sona_masoori_steam_10kg_1797662521463.jpg';
 import type {
   AuthUser,
   BranchInfo,
@@ -11,7 +17,6 @@ import type {
 export const FREE_DELIVERY_THRESHOLD = 2000;
 export const STANDARD_DELIVERY_FEE = 49;
 export const STORE_NAME = 'ROYL Supermarket';
-export const STORE_TELUGU_NAME = 'రాయల్ సూపర్ మార్కెట్';
 export const STORE_TAGLINE = 'The fresher experience';
 export const STORE_BRANCH = 'Balaji Nagar Branch';
 export const STORE_PHONE = '+91 98480 12345';
@@ -85,27 +90,27 @@ export const LOCAL_ACCOUNTS: LocalAccountRecord[] = [
 export const IMAGE_PRESETS: Array<{label: string; url: string}> = [
   {
     label: 'Sona Masoori Raw 25kg',
-    url: '/src/assets/images/rice_sona_masoori_raw_25kg_1797662520352.jpg',
+    url: riceSonaRawImg,
   },
   {
     label: 'Sona Masoori Steam 10kg',
-    url: '/src/assets/images/rice_sona_masoori_steam_10kg_1797662521463.jpg',
+    url: riceSonaSteamImg,
   },
   {
     label: 'Kurnool Sona 25kg',
-    url: '/src/assets/images/rice_kurnool_sona_25kg_1797662522538.jpg',
+    url: riceKurnoolImg,
   },
   {
     label: 'Premium Basmati 5kg',
-    url: '/src/assets/images/rice_premium_basmati_5kg_1797662520666.jpg',
+    url: riceBasmatiImg,
   },
   {
     label: 'Daily Boiled Rice 25kg',
-    url: '/src/assets/images/rice_daily_boiled_25kg_1797662519244.jpg',
+    url: riceBoiledImg,
   },
   {
     label: 'Brown Health Rice 5kg',
-    url: '/src/assets/images/rice_brown_health_5kg_1797662522138.jpg',
+    url: riceBrownImg,
   },
 ];
 
@@ -150,13 +155,12 @@ export const SEED_PRODUCTS: Product[] = [
   {
     id: 'prod-sona-raw-25',
     name: 'Sona Masoori Raw Rice',
-    telugu_name: 'సోనా మసూరి పచ్చి బియ్యం',
     category: 'Sona Masoori',
     weight_label: '25 kg Bag',
     weight_kg: 25,
     price: 1450,
     stock_qty: 18,
-    image_url: '/src/assets/images/rice_sona_masoori_raw_25kg_1797662520352.jpg',
+    image_url: riceSonaRawImg,
     is_active: true,
     description: 'Aged 12 months for fluffy, non-sticky everyday South Indian meals.',
     created_at: nowIso(4000),
@@ -164,13 +168,12 @@ export const SEED_PRODUCTS: Product[] = [
   {
     id: 'prod-sona-steam-10',
     name: 'Sona Masoori Steam Rice',
-    telugu_name: 'సోనా మసూరి స్టీమ్ బియ్యం',
     category: 'Sona Masoori',
     weight_label: '10 kg Bag',
     weight_kg: 10,
     price: 620,
     stock_qty: 24,
-    image_url: '/src/assets/images/rice_sona_masoori_steam_10kg_1797662521463.jpg',
+    image_url: riceSonaSteamImg,
     is_active: true,
     description: 'Silky steamed finish that holds aroma and cooks evenly for small families.',
     created_at: nowIso(3900),
@@ -178,13 +181,12 @@ export const SEED_PRODUCTS: Product[] = [
   {
     id: 'prod-kurnool-sona-25',
     name: 'Kurnool Sona Masoori',
-    telugu_name: 'కర్నూల్ సోనా మసూరి',
     category: 'Sona Masoori',
     weight_label: '25 kg Bag',
     weight_kg: 25,
     price: 1380,
     stock_qty: 12,
-    image_url: '/src/assets/images/rice_kurnool_sona_25kg_1797662522538.jpg',
+    image_url: riceKurnoolImg,
     is_active: true,
     description: 'Single-origin fine grain sourced directly from Kurnool farmers.',
     created_at: nowIso(3800),
@@ -192,13 +194,12 @@ export const SEED_PRODUCTS: Product[] = [
   {
     id: 'prod-basmati-5',
     name: 'Premium Basmati Rice',
-    telugu_name: 'ప్రీమియం బాస్మతి బియ్యం',
     category: 'Basmati',
     weight_label: '5 kg Bag',
     weight_kg: 5,
     price: 540,
     stock_qty: 30,
-    image_url: '/src/assets/images/rice_premium_basmati_5kg_1797662520666.jpg',
+    image_url: riceBasmatiImg,
     is_active: true,
     description: 'Extra-long slender ivory grains ideal for biryani, pulao, and festive cooking.',
     created_at: nowIso(3700),
@@ -206,13 +207,12 @@ export const SEED_PRODUCTS: Product[] = [
   {
     id: 'prod-boiled-25',
     name: 'Daily Boiled Rice',
-    telugu_name: 'ఉప్పుడు బియ్యం',
     category: 'Boiled',
     weight_label: '25 kg Bag',
     weight_kg: 25,
     price: 1290,
     stock_qty: 15,
-    image_url: '/src/assets/images/rice_daily_boiled_25kg_1797662519244.jpg',
+    image_url: riceBoiledImg,
     is_active: true,
     description: 'Wholesome parboiled grains with firm texture and high everyday nutrition.',
     created_at: nowIso(3600),
@@ -220,13 +220,12 @@ export const SEED_PRODUCTS: Product[] = [
   {
     id: 'prod-brown-5',
     name: 'Brown Health Rice',
-    telugu_name: 'బ్రౌన్ హెల్త్ బియ్యం',
     category: 'Health',
     weight_label: '5 kg Bag',
     weight_kg: 5,
     price: 480,
     stock_qty: 20,
-    image_url: '/src/assets/images/rice_brown_health_5kg_1797662522138.jpg',
+    image_url: riceBrownImg,
     is_active: true,
     description: 'Fiber-rich unpolished whole grain rice for low-GI balanced diets.',
     created_at: nowIso(3500),
@@ -256,7 +255,7 @@ export const SEED_ORDERS: Order[] = [
         weight_label: '25 kg Bag',
         qty: 1,
         unit_price: 1450,
-        image_url: '/src/assets/images/rice_sona_masoori_raw_25kg_1797662520352.jpg',
+        image_url: riceSonaRawImg,
       },
     ],
     timeline: [
@@ -290,7 +289,7 @@ export const SEED_ORDERS: Order[] = [
         weight_label: '25 kg Bag',
         qty: 1,
         unit_price: 1450,
-        image_url: '/src/assets/images/rice_sona_masoori_raw_25kg_1797662520352.jpg',
+        image_url: riceSonaRawImg,
       },
       {
         product_id: 'prod-sona-steam-10',
@@ -298,7 +297,7 @@ export const SEED_ORDERS: Order[] = [
         weight_label: '10 kg Bag',
         qty: 1,
         unit_price: 620,
-        image_url: '/src/assets/images/rice_sona_masoori_steam_10kg_1797662521463.jpg',
+        image_url: riceSonaSteamImg,
       },
     ],
     timeline: [
@@ -345,7 +344,7 @@ export const SEED_ORDERS: Order[] = [
         weight_label: '25 kg Bag',
         qty: 1,
         unit_price: 1380,
-        image_url: '/src/assets/images/rice_kurnool_sona_25kg_1797662522538.jpg',
+        image_url: riceKurnoolImg,
       },
       {
         product_id: 'prod-basmati-5',
@@ -353,7 +352,7 @@ export const SEED_ORDERS: Order[] = [
         weight_label: '5 kg Bag',
         qty: 2,
         unit_price: 540,
-        image_url: '/src/assets/images/rice_premium_basmati_5kg_1797662520666.jpg',
+        image_url: riceBasmatiImg,
       },
     ],
     timeline: [
@@ -401,7 +400,7 @@ export const SEED_ORDERS: Order[] = [
         weight_label: '25 kg Bag',
         qty: 1,
         unit_price: 1290,
-        image_url: '/src/assets/images/rice_daily_boiled_25kg_1797662519244.jpg',
+        image_url: riceBoiledImg,
       },
     ],
     timeline: [

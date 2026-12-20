@@ -48,7 +48,7 @@ export const NotificationsDrawer: React.FC<NotificationsDrawerProps> = ({open, o
               <button
                 type="button"
                 onClick={() => markAllNotificationsRead(activeRole)}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0A4D92] bg-[#EBF3FA] hover:bg-[#DCE9F6] px-3 py-1.5 rounded-full transition-colors whitespace-nowrap"
+                className="royl-btn-press inline-flex items-center gap-1 text-xs font-semibold text-[#0A4D92] bg-[#EBF3FA] hover:bg-[#DCE9F6] px-3 py-1.5 rounded-full whitespace-nowrap"
               >
                 <CheckCheck className="w-3.5 h-3.5" />
                 Mark all
@@ -57,7 +57,7 @@ export const NotificationsDrawer: React.FC<NotificationsDrawerProps> = ({open, o
             <button
               type="button"
               onClick={onClose}
-              className="w-9 h-9 rounded-full bg-[#F8F9FA] border border-[#E2E8F0] text-[#64748B] hover:text-[#1A2332] inline-flex items-center justify-center transition-colors"
+              className="royl-btn-press w-9 h-9 rounded-full bg-[#F8F9FA] border border-[#E2E8F0] text-[#475569] hover:text-[#1A2332] inline-flex items-center justify-center"
               aria-label="Close alerts"
             >
               <X className="w-4 h-4" />
@@ -65,11 +65,11 @@ export const NotificationsDrawer: React.FC<NotificationsDrawerProps> = ({open, o
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-3 space-y-2">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-3 space-y-2">
           {filtered.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20 px-6 text-center">
               <div className="w-14 h-14 rounded-2xl bg-[#F8F9FA] border border-[#E2E8F0] flex items-center justify-center mb-3">
-                <Bell className="w-6 h-6 text-[#94A3B8]" />
+                <Bell className="w-6 h-6 text-[#64748B]" />
               </div>
               <p className="text-sm font-bold text-[#1A2332]">
                 {activeRole === 'CUSTOMER' ? 'No order updates yet' : 'No alerts yet'}
@@ -84,9 +84,9 @@ export const NotificationsDrawer: React.FC<NotificationsDrawerProps> = ({open, o
             filtered.map((n) => {
               const iconWrap =
                 n.type === 'SUCCESS'
-                  ? 'bg-green-50 text-[#16A34A]'
+                  ? 'bg-green-50 text-[#15803D]'
                   : n.type === 'WARNING'
-                    ? 'bg-amber-50 text-amber-700'
+                    ? 'bg-amber-50 text-[#92400E]'
                     : n.type === 'DANGER'
                       ? 'bg-red-50 text-[#DC2626]'
                       : 'bg-[#EBF3FA] text-[#0A4D92]';
@@ -107,7 +107,7 @@ export const NotificationsDrawer: React.FC<NotificationsDrawerProps> = ({open, o
                   key={n.id}
                   type="button"
                   onClick={() => markNotificationRead(n.id)}
-                  className={`w-full text-left p-3.5 rounded-2xl border flex items-start gap-3 transition-colors ${
+                  className={`royl-btn-press w-full text-left p-3.5 rounded-2xl border flex items-start gap-3 ${
                     n.read
                       ? 'bg-white border-[#E2E8F0] hover:bg-[#F8F9FA]'
                       : 'bg-[#EBF3FA]/55 border-[#C7DCF0] hover:bg-[#EBF3FA]'

@@ -14,9 +14,9 @@ export const ToastHost: React.FC = () => {
       {toasts.map((toast) => {
         const icon =
           toast.tone === 'success' ? (
-            <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
           ) : toast.tone === 'warning' ? (
-            <AlertTriangle className="w-4 h-4 text-[#F57C00] shrink-0 mt-0.5" />
+            <AlertTriangle className="w-4 h-4 text-[#C2410C] shrink-0 mt-0.5" />
           ) : toast.tone === 'danger' ? (
             <XCircle className="w-4 h-4 text-[#DC2626] shrink-0 mt-0.5" />
           ) : (
@@ -32,13 +32,13 @@ export const ToastHost: React.FC = () => {
             <div className="min-w-0 flex-1">
               <p className="font-semibold text-[#1A2332] leading-snug">{toast.title}</p>
               {toast.message && (
-                <p className="text-xs text-[#64748B] mt-0.5 leading-snug">{toast.message}</p>
+                <p className="text-xs text-[#475569] mt-0.5 leading-snug">{toast.message}</p>
               )}
             </div>
             <button
               type="button"
               onClick={() => dismissToast(toast.id)}
-              className="text-[#94A3B8] hover:text-[#1A2332] p-1 rounded-full hover:bg-[#F8F9FA] transition-colors"
+              className="royl-btn-press text-[#64748B] hover:text-[#1A2332] p-1.5 -mr-1 rounded-full hover:bg-[#F8F9FA]"
               aria-label="Dismiss notification"
             >
               <X className="w-4 h-4" />

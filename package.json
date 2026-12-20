@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
+    "dev:design": "vite --port=3001 --host=0.0.0.0 --mode design-system",
     "build": "vite build",
+    "build:design": "vite build --mode design-system",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
